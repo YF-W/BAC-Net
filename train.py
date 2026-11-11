@@ -15,7 +15,7 @@ from torch.nn.modules.loss import CrossEntropyLoss
 from torch.utils.data import DataLoader
 from torchvision import transforms
 from tqdm import tqdm
-from dataloaders.dataset_YNet import (BaseDataSets, RandomGenerator, TwoStreamBatchSampler, WeakStrongAugment)
+from dataloaders.dataset_BAC_Net import (BaseDataSets, RandomGenerator, TwoStreamBatchSampler, WeakStrongAugment)
 from networks.vision_transformer import SwinUnet as ViT_seg
 from networks.unet import UNet
 from networks.config import get_config
@@ -1192,10 +1192,9 @@ if __name__ == "__main__":
     torch.cuda.manual_seed(args.seed)
 
     snapshot_path = "../model/{}_{}_{}_labeled".format(args.dataset_name, args.exp, args.labeled_num)
-    file_name = os.path.basename(__file__)
     if not os.path.exists(snapshot_path):
         os.makedirs(snapshot_path)
-    shutil.copy('../code/{}'.format(file_name), snapshot_path)
+    shutil.copy(os.path.abspath(__file__), snapshot_path)
     logging.basicConfig(filename=snapshot_path + "/log.txt", level=logging.INFO,
                         format='[%(asctime)s.%(msecs)03d] %(message)s', datefmt='%H:%M:%S')
     logging.getLogger().addHandler(logging.StreamHandler(sys.stdout))

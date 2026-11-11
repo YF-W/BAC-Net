@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+
+# Virtual environments
+.env
+.venv/
+env/
+venv/
+
+# IDE and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Datasets and generated medical images
+data/
+*.h5
+*.nii
+*.nii.gz
+
+# Checkpoints and training outputs
+*.pth
+*.pt
+*.ckpt
+model/
+runs/
+outputs/
+log/
+logs/
+
+# Experiment logs and figures
+*.log
+*.out
+*.err
+*.slurm
+*.png
+*.jpg
+*.jpeg
+
+# Test and build artifacts
+.pytest_cache/
+.mypy_cache/
+.coverage
+build/
+dist/
+*.egg-info/

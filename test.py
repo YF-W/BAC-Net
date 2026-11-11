@@ -9,7 +9,6 @@ import torch
 import torch.nn as nn
 from medpy import metric
 from scipy.ndimage import zoom
-from scipy.ndimage.interpolation import zoom
 from tqdm import tqdm
 
 from networks.net_factory import net_factory
@@ -18,7 +17,7 @@ import sys
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--root_path', type=str, default='../../data/ACDC', help='Name of Experiment')
-parser.add_argument('--exp', type=str, default='YNet_CES', help='experiment_name')
+parser.add_argument('--exp', type=str, default='BAC_Net_CES', help='experiment_name')
 parser.add_argument('--model', type=str, default='unet', help='model_name')
 parser.add_argument('--num_classes', type=int,  default=4, help='output channel of network')
 parser.add_argument('--labelnum', type=int, default=7, help='labeled data')
@@ -210,7 +209,7 @@ def Inference(args):
 
     net = net_factory(net_type='unet', in_chns=1, class_num=args.num_classes)
     save_model_path = os.path.join(snapshot_path, '{}_best_model.pth'.format(args.model))
-    net.load_state_dict(torch.load(save_model_path), strict=False)
+    net.load_state_dict(torch.load(save_model_path, map_location='cuda'), strict=False)
     print("init weight from {}".format(save_model_path))
     net.eval()
 
@@ -247,7 +246,7 @@ def Inference(args):
 
 
 if __name__ == '__main__':
-    
+    os.environ['CUDA_VISIBLE_DEVICES'] = args.gpu
     metric, test_save_path = Inference(args)
 
     for cls in range(1, args.num_classes):
